@@ -1,5 +1,5 @@
 import { addMessages, getLocaleFromNavigator, init, locale } from 'svelte-i18n';
-import { messages, supportedLocales } from '../data/i18n.js';
+import { messages, supportedLocales } from '../utils/i18n.js';
 
 import '../data/about.js';
 import '../data/classic.js';

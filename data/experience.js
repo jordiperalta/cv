@@ -1,4 +1,4 @@
-import { localized } from './i18n.js';
+import { localized } from '../utils/i18n.js';
 
 const experienceRecords = [
   {

@@ -1,4 +1,4 @@
-import { localized } from './i18n.js';
+import { localized } from '../utils/i18n.js';
 
 export const classicLabels = {
   summary: localized('classic.summary', { en: 'Profile', es: 'Perfil', ca: 'Perfil' }),

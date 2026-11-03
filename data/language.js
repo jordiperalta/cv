@@ -1,4 +1,4 @@
-import { localized } from './i18n.js';
+import { localized } from '../utils/i18n.js';
 
 export const languageLabels = {
   speak: localized('language.labels.speak', { en: 'speak', es: 'hablar', ca: 'parlar' }),
