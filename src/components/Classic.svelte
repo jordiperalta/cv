@@ -114,9 +114,9 @@
         ></canvas>
       </div>
       <div class="identity">
-        <p class="eyebrow">Full-stack software developer</p>
+        <p class="eyebrow">{$_(aboutMe.title)}</p>
         <h1>{personalData.firstName} {personalData.lastName}</h1>
-        <p class="headline">{$_(aboutMe.title)}</p>
+        <p class="headline">{$_(aboutMe.title)} & DevOps</p>
         <p class="focus">{$_(aboutMe.subtitle)}</p>
       </div>
       <address class="contact-list">
@@ -220,7 +220,7 @@
   .summary-section h2 { margin-bottom: 8px; }
   .summary-section p { margin: 5px 0; color: #46546a; font-size: .85rem; line-height: 1.55; }
   .summary-section :global(strong), .entry :global(strong) { color: #26364e; }
-  .classic-columns { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(225px, .8fr); gap: 40px; padding-top: 24px; }
+  .classic-columns { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(225px, .75fr); gap: 40px; padding-top: 24px; }
   .experience-section > h2, .sidebar section > h2 { padding-bottom: 9px; border-bottom: 2px solid #e7eee9; }
   .entry { position: relative; padding: 0 0 18px 15px; border-left: 1px solid #dce5df; }
   .entry::before { content: ''; position: absolute; width: 7px; height: 7px; border-radius: 50%; left: -4px; top: 4px; background: #438b70; }
@@ -229,7 +229,7 @@
   .organization { margin: 4px 0 0; color: #438b70; font-weight: 600; font-size: .79rem; }
   .organization span { color: #778398; font-weight: 400; }
   .dates { flex: 0 0 auto; margin: 2px 0 0; color: #79869a; font-size: .7rem; text-align: right; }
-  .entry ul { margin: 8px 0 0; padding-left: 16px; color: #4b586d; font-size: .76rem; line-height: 1.48; }
+  .entry ul { margin: 8px 0 0; padding-left: 16px; color: #4b586d; font-size: .76rem; line-height: 1.46; }
   .entry li { margin: 4px 0; padding-left: 2px; }
   .entry li::marker { color: #76a88f; }
   .entry li :global(a) { color: #416e87; text-decoration: none; }
