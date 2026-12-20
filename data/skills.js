@@ -26,6 +26,7 @@ export const skillsData = {
     'Bash Scripting',
     'Nginx',
     'AWS',
+    'SSH',
     'Terraform',
     'Jenkins',
   ],
@@ -46,6 +47,8 @@ export const skillsData = {
     'Sourcetree',
     'Bitbucket',
     'JIRA',
+    'WinSCP',
+    'OpenVPN',
   ],
   methodologies: [
     'Kanban',
