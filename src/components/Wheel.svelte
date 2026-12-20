@@ -10,10 +10,13 @@
   import { commonLabels } from '../../data/common.js';
 
   let canvas;
+  let enlargedCanvas;
+  let profileDialog;
   const size = 120;
+  const canvasSize = 1200;
   const resolutionMin = 20;
   const resolutionMiddle = 30;
-  const resolutionMax = 120;
+  const resolutionMax = 1200;
   const range = resolutionMax - resolutionMin;
   let resolution = resolutionMin + (range * .25);
   let profileImage;
@@ -30,26 +33,30 @@
     return Math.round(resolutionMiddle * (resolutionMax / resolutionMiddle) ** progress);
   }
 
-  function drawPixelatedImage(image, resolutionValue) {
+  function drawPixelatedImage(image, resolutionValue, targetCanvas) {
     const pixelResolution = getPixelResolution(resolutionValue);
     const sourceCanvas = document.createElement('canvas');
     sourceCanvas.width = pixelResolution;
     sourceCanvas.height = pixelResolution;
 
     const sourceContext = sourceCanvas.getContext('2d');
-    const targetContext = canvas.getContext('2d');
-    targetContext.clearRect(0, 0, size, size);
+    const targetContext = targetCanvas.getContext('2d');
+    targetContext.clearRect(0, 0, canvasSize, canvasSize);
     targetContext.imageSmoothingEnabled = false;
     sourceContext.drawImage(image, 0, 0, pixelResolution, pixelResolution);
     targetContext.drawImage(
       sourceCanvas,
       0, 0, pixelResolution, pixelResolution,
-      0, 0, size, size,
+      0, 0, canvasSize, canvasSize,
     );
   }
 
   $: if (profileImage && canvas && resolution) {
-    drawPixelatedImage(profileImage, resolution);
+    drawPixelatedImage(profileImage, resolution, canvas);
+  }
+
+  $: if (profileImage && enlargedCanvas && resolution) {
+    drawPixelatedImage(profileImage, resolution, enlargedCanvas);
   }
 
   onMount(() => {
@@ -62,18 +69,22 @@
 </script>
 
 <div class="wheel">
-  <div
+  <button
     class="wheel-profile-frame"
+    type="button"
+    aria-label={$_(commonLabels.pixelatedProfile)}
+    onclick={() => profileDialog.showModal()}
     style="height: {size}px; width: {size}px; margin-top: -{size/2}px; margin-left: -{size/2}px;"
   >
     <canvas
       bind:this={canvas}
       class="wheel-profile"
-      width={size}
-      height={size}
+      width={canvasSize}
+      height={canvasSize}
+      style="width: {size}px; height: {size}px;"
       aria-label={$_(commonLabels.pixelatedProfile)}
     ></canvas>
-  </div>
+  </button>
    
   <WheelArc size={size} startAngle={140} endAngle={196} color="#485e88" />
   <WheelRadius inner={size} angle={140} length={30.8} color="#485e88" />
@@ -87,9 +98,66 @@
   <DocumentLine x1={61.15} y1={14.87} x2={67.45} y2={13.27} startXOffset={50} startColor="#555555" endColor="#555555"/>
   <DocumentLine x1={61.1} y1={13.35} x2={90} y2={13.35} startXOffset={50} startColor="#555555" endColor="#555555"/>
   <DocumentLine x1={83.6} y1={13.35} x2={98} y2={13.35} startXOffset={50} startColor="#555555" endColor="#55555500"/>
-  <WheelResolution x1={60.5} y1={13.25} x2={78} y2={13.25} startXOffset={50} endXOffset={50} min={resolutionMin} max={resolutionMax} bind:value={resolution} />
+  <WheelResolution x1={60.5} y1={13.25} x2={92} y2={13.25} startXOffset={50} endXOffset={50} min={resolutionMin} max={resolutionMax} bind:value={resolution} />
   <WheelArc size={size} startAngle={39} endAngle={132} color="#10AF40" />
   <WheelRadius inner={size} angle={39} length={95.5} color="#10AF40" />
   <DocumentLine x1={45} y1={18.9} x2={71.45} y2={18.9} startXOffset={0} startColor="#08714f" endColor="#10AF40"/>
   <DocumentLine x1={36.075} y1={18.9} x2={45} y2={18.9} startXOffset={0} startColor="#08714f00" endColor="#08714fff"/>
 </div>
+
+<dialog
+  bind:this={profileDialog}
+  class="profile-dialog"
+  aria-label={$_(commonLabels.pixelatedProfile)}
+  onclick={(event) => { if (event.target === profileDialog) profileDialog.close(); }}
+>
+  <button class="profile-dialog-close" type="button" aria-label={$_(commonLabels.closeDialog)} onclick={() => profileDialog.close()}>&times;</button>
+  <canvas bind:this={enlargedCanvas} class="enlarged-profile" width={canvasSize} height={canvasSize} aria-label={$_(commonLabels.pixelatedProfile)}></canvas>
+</dialog>
+
+<style>
+  .wheel-profile-frame {
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .profile-dialog {
+    box-sizing: border-box;
+    width: min(95vw, 95vh);
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 16px;
+    border: 1px solid #b3c0d0;
+    border-radius: .5rem;
+    background: white;
+    box-shadow: 0 12px 32px #1e293b5f;
+    overflow: visible;
+  }
+
+  .profile-dialog::backdrop {
+    background: #1e293b80;
+  }
+
+  .enlarged-profile {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  .profile-dialog-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffffdd;
+    color: #1a1a1a;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+</style>
