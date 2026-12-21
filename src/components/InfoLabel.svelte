@@ -2,13 +2,16 @@
   import { onMount } from 'svelte';
   import { _ } from 'svelte-i18n';
   import { commonLabels } from '../../data/common.js';
+  import { desktopProfilePhoto } from '../profileResolution.js';
 
   onMount(() => window.lucide?.createIcons());
 </script>
 
 <div class="info">
     <div class="info-label">
-        <i data-lucide="info" class="contact-icon" aria-hidden="true"></i>
+        <button class="info-toggle" type="button" aria-label={$_(commonLabels.toggleProfileImage)} aria-pressed={$desktopProfilePhoto} onclick={() => $desktopProfilePhoto = !$desktopProfilePhoto}>
+          <i data-lucide="info" class="contact-icon" aria-hidden="true"></i>
+        </button>
         <span>{$_(commonLabels.contactInfo)}</span>
     </div>
     <slot />
@@ -33,13 +36,22 @@
   font-size: 1rem;
 }
 
-.info-label .contact-icon {
+.info-label .info-toggle {
   position: absolute;
   top: 36px;
   left: 8px;
   flex-basis: 30px;
   width: 32px;
   height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.info-label .info-toggle :global(.contact-icon) {
+  width: 100%;
+  height: 100%;
   fill: #666;
   color: #ffffff;
 }
@@ -60,9 +72,10 @@
     left: 42px;
   }
 
-  .info-label .contact-icon {
+  .info-label .info-toggle {
     top: -5px;
     left: -34px;
+    pointer-events: none;
   }
 }
 

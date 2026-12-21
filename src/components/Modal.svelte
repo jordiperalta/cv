@@ -4,6 +4,7 @@
   export let open = false;
   export let title = '';
   export let wide = false;
+  export let onClosed = () => {};
 
   let dialog;
 
@@ -21,6 +22,7 @@
 
   function handleClose() {
     open = false;
+    onClosed();
   }
 
   function handleClick(event) {

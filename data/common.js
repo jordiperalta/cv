@@ -23,6 +23,7 @@ export const commonLabels = {
   professionalTimeline: localized('common.professionalTimeline', { en: 'Professional experience timeline', es: 'Línea temporal de experiencia profesional', ca: 'Línia temporal d’experiència professional' }),
   educationTimeline: localized('common.educationTimeline', { en: 'Education timeline', es: 'Línea temporal de educación', ca: 'Línia temporal d’educació' }),
   pixelatedProfile: localized('common.pixelatedProfile', { en: 'Pixelated profile', es: 'Perfil pixelado', ca: 'Perfil pixelat' }),
+  toggleProfileImage: localized('common.toggleProfileImage', { en: 'Switch profile image', es: 'Cambiar imagen de perfil', ca: 'Canvia la imatge de perfil' }),
   imagePixelationResolution: localized('common.imagePixelationResolution', { en: 'Image pixelation resolution', es: 'Resolución de pixelado de imagen', ca: 'Resolució de pixelació de la imatge' }),
 };
 

@@ -6,6 +6,7 @@
     import { marked } from 'marked'
     import { _ } from 'svelte-i18n'
     import { addSlashBreaks } from '../utils/markdown.js'
+    import { mobileQrVisible, profileResolution, resolutionMin, resolutionMax } from '../profileResolution.js'
 
     const markdownRenderer = new marked.Renderer()
     const renderLink = markdownRenderer.link.bind(markdownRenderer)
@@ -33,38 +34,15 @@
 </script>
 
     <div class="professional">
-        <div class="professional-title">{$_(aboutMe.title)}</div>
+        <div class="professional-title">{$_(aboutMe.title)}
+            <input class="mobile-resolution" class:resolution-hidden={$mobileQrVisible} disabled={$mobileQrVisible} type="range" min={resolutionMin} max={resolutionMax} step="1" bind:value={$profileResolution} aria-label={$_(commonLabels.imagePixelationResolution)} />
+        </div>
         <div class="techs">{$_(aboutMe.subtitle)}</div>
         <div class="professional-code-stack">
         <code class="professional-code-focus">
             <div class="code-content">
-            <div class="experience-definition">
-            <div class="declaration experience-types">
-                <span class="declaration">
-                    <span class="syntax-keyword">type</span>
-                    <span class="syntax-constant">Time</span>
-                    <span class="syntax-operator">=</span>
-                    <span class="syntax-type-parameter">Date</span>
-                    <span class="syntax-punctuation syntax-bracket">|</span>
-                    <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span><span class="syntax-punctuation syntax-structure">;</span>
-                </span>
-                <br/>
-                <span class="declaration">
-                    <span class="syntax-keyword">type</span>
-                    <span class="syntax-constant">Period</span>
-                    <span class="syntax-operator">=</span>
-                    <span class="syntax-punctuation syntax-bracket">[</span><span class="syntax-type-parameter">Time</span>,
-                    <span class="syntax-type-parameter">Time</span><span class="syntax-punctuation syntax-bracket">]</span><span class="syntax-punctuation syntax-structure">;</span>
-                </span>
-                <br/>
-                <span class="declaration">
-                    <span class="syntax-keyword">type</span>
-                    <span class="syntax-constant">Description</span>
-                    <span class="syntax-operator">=</span>
-                    <span class="syntax-type">Array</span><span class="syntax-type-parameter">&lt;string&gt;</span><span class="syntax-punctuation syntax-structure">;</span>
-                </span>
-            </div>
-            <div class="declaration interface-experience">
+                <div class="experience-definition">
+                    <div class="declaration interface-experience">
                 <span class="syntax-keyword">interface</span>
                 <span class="syntax-constant">Experience</span>
                 <span class="syntax-punctuation syntax-bracket">&lbrace;</span>
@@ -85,9 +63,34 @@
                 </div>
                 <span class="syntax-punctuation syntax-bracket">&rbrace;</span>
             </div>
-            </div>
-            <br/>
-            <span class="declaration">
+                    <div class="declaration experience-types">
+                    <span class="declaration">
+                    <span class="syntax-keyword">type</span>
+                    <span class="syntax-constant">Time</span>
+                    <span class="syntax-operator">=</span>
+                    <span class="syntax-type-parameter">Date</span>
+                    <span class="syntax-punctuation syntax-bracket">|</span>
+                    <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span><span class="syntax-punctuation syntax-structure">;</span>
+                </span>
+                    <br/>
+                    <span class="declaration">
+                    <span class="syntax-keyword">type</span>
+                    <span class="syntax-constant">Period</span>
+                    <span class="syntax-operator">=</span>
+                    <span class="syntax-punctuation syntax-bracket">[</span><span class="syntax-type-parameter">Time</span>,
+                    <span class="syntax-type-parameter">Time</span><span class="syntax-punctuation syntax-bracket">]</span><span class="syntax-punctuation syntax-structure">;</span>
+                </span>
+                    <br/>
+                    <span class="declaration">
+                    <span class="syntax-keyword">type</span>
+                    <span class="syntax-constant">Description</span>
+                    <span class="syntax-operator">=</span>
+                    <span class="syntax-type">Array</span><span class="syntax-type-parameter">&lt;string&gt;</span><span class="syntax-punctuation syntax-structure">;</span>
+                </span>
+                </div>
+                </div>
+                <br/>
+                <span class="declaration">
                 <span class="syntax-keyword">const</span>
                 <span class="syntax-constant">professionalExp</span><span class="syntax-punctuation">:</span>
                 <span class="syntax-type">Set</span><span class="syntax-type-parameter">&lt;Experience&gt;</span> 
@@ -95,58 +98,58 @@
                 <span class="syntax-keyword">new</span>
                 <span class="syntax-constant">Set</span><span class="syntax-punctuation syntax-bracket">()</span><span class="syntax-punctuation">;</span>
             </span>
-            <br/><br/>
-            <span class="declaration">
+                <br/><br/>
+                <span class="declaration">
                 <span class="syntax-keyword">const</span>
                 <span class="syntax-constant">aboutMe</span><span class="syntax-punctuation">:</span>
                 <span class="syntax-type-parameter">Description</span> 
                 <span class="syntax-operator">=</span> 
                 <span class="syntax-punctuation syntax-bracket">[</span>
             </span>
-            {#each aboutMe.summary as paragraph}
-                <span class="summary">
-                    <span class="syntax-quote">"</span><span class="syntax-string-content">{@html renderMarkdown($_(paragraph))}</span><span class="syntax-quote">"</span><span class="syntax-punctuation syntax-structure">,</span>
-                </span>
-            {/each}
-            <span class="syntax-punctuation syntax-structure syntax-bracket">]</span><span class="syntax-punctuation syntax-structure">;</span>
-            <br /><br />
-            <span class="declaration">
-            {#each experienceData.slice(0, experienceLimit) as experience}
-                <span class="syntax-constant">professionalExp.add</span><span class="syntax-punctuation syntax-bracket">(</span><span class="syntax-keyword">&lbrace;</span>
-                <div class="indentation">
-                    company:
-                    <span class="syntax-quote">'</span><span class="syntax-string-content">{$_(experience.entity)}</span><span class="syntax-quote">'</span>,
-                    <br />
-                    job:
-                    <span class="syntax-quote">'</span><span class="syntax-string-content">{$_(experience.title)}</span><span class="syntax-quote">'</span>,
-                    <br />
-                    period:
-                    {#if isPresent(experience.periods[0].startDate)}
-                        <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span>
-                    {:else}
-                        <span class="syntax-type-parameter">[</span><span class="syntax-keyword">new</span>
-                        <span class="syntax-constant">Date</span><span class="syntax-constant">(</span><span class="syntax-quote">'</span><span class="syntax-string-content">{dateToDisplay(experience.periods[0].startDate)}</span><span class="syntax-quote">'</span><span class="syntax-constant">)</span>
-                    {/if},
-                    {#if isPresent(experience.periods[0].endDate)}
-                        <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span>
-                    {:else}
-                        <span class="syntax-keyword">new</span>
-                        <span class="syntax-constant">Date</span><span class="syntax-constant">(</span><span class="syntax-quote">'</span><span class="syntax-string-content">{dateToDisplay(experience.periods[0].endDate)}</span><span class="syntax-quote">'</span><span class="syntax-constant">)</span>
-                    {/if}<span class="syntax-type-parameter">]</span>,
-                    <br />
-                    mainTasks:
-                    <span class="syntax-type-parameter">[</span>
-                    {#each experience.mainTasks as paragraph}
-                        <span class="summary">
-                            <span class="syntax-quote">"</span><span class="syntax-string-content">{@html renderMarkdown($_(paragraph))}</span><span class="syntax-quote">"</span><span class="syntax-punctuation syntax-structure">,</span>
-                        </span>
-                    {/each}
-                    <span class="syntax-type-parameter">]</span>,
-                </div>
-                <span class="syntax-keyword">&rbrace;</span><span class="syntax-punctuation syntax-bracket">)</span>;
+                {#each aboutMe.summary as paragraph}
+                    <span class="summary">
+                        <span class="syntax-quote">"</span><span class="syntax-string-content">{@html renderMarkdown($_(paragraph))}</span><span class="syntax-quote">"</span><span class="syntax-punctuation syntax-structure">,</span>
+                    </span>
+                {/each}
+                <span class="syntax-punctuation syntax-structure syntax-bracket">]</span><span class="syntax-punctuation syntax-structure">;</span>
                 <br /><br />
-            {/each}
-            </span>
+                <span class="declaration">
+                    {#each experienceData.slice(0, experienceLimit) as experience}
+                    <span class="syntax-constant">professionalExp.add</span><span class="syntax-punctuation syntax-bracket">(</span><span class="syntax-keyword">&lbrace;</span>
+                    <div class="indentation">
+                        company:
+                        <span class="syntax-quote">'</span><span class="syntax-string-content">{$_(experience.entity)}</span><span class="syntax-quote">'</span>,
+                        <br />
+                        job:
+                        <span class="syntax-quote">'</span><span class="syntax-string-content">{$_(experience.title)}</span><span class="syntax-quote">'</span>,
+                        <br />
+                        period:
+                        {#if isPresent(experience.periods[0].startDate)}
+                            <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span>
+                        {:else}
+                            <span class="syntax-type-parameter">[</span><span class="syntax-keyword">new</span>
+                            <span class="syntax-constant">Date</span><span class="syntax-constant">(</span><span class="syntax-quote">'</span><span class="syntax-string-content">{dateToDisplay(experience.periods[0].startDate)}</span><span class="syntax-quote">'</span><span class="syntax-constant">)</span>
+                        {/if},
+                        {#if isPresent(experience.periods[0].endDate)}
+                            <span class="syntax-quote">'</span><span class="syntax-string-content">Present</span><span class="syntax-quote">'</span>
+                        {:else}
+                            <span class="syntax-keyword">new</span>
+                            <span class="syntax-constant">Date</span><span class="syntax-constant">(</span><span class="syntax-quote">'</span><span class="syntax-string-content">{dateToDisplay(experience.periods[0].endDate)}</span><span class="syntax-quote">'</span><span class="syntax-constant">)</span>
+                        {/if}<span class="syntax-type-parameter">]</span>,
+                        <br />
+                        mainTasks:
+                        <span class="syntax-type-parameter">[</span>
+                        {#each experience.mainTasks as paragraph}
+                            <span class="summary">
+                                <span class="syntax-quote">"</span><span class="syntax-string-content">{@html renderMarkdown($_(paragraph))}</span><span class="syntax-quote">"</span><span class="syntax-punctuation syntax-structure">,</span>
+                            </span>
+                        {/each}
+                        <span class="syntax-type-parameter">]</span>,
+                    </div>
+                    <span class="syntax-keyword">&rbrace;</span><span class="syntax-punctuation syntax-bracket">)</span>;
+                    <br /><br />
+                {/each}
+                </span>
             </div>
         </code>
         <code class="professional-code" aria-hidden="true"></code>
@@ -154,6 +157,10 @@
 </div>
 
 <style>
+    .mobile-resolution {
+        display: none;
+    }
+
     .professional {
         flex: 1 1 0;
         min-width: 0;
@@ -260,6 +267,7 @@
 
     .experience-definition {
         display: flex;
+        flex-direction: row-reverse;
         justify-content: space-between;
         gap: .25rem;
     }
@@ -397,10 +405,52 @@
         }
 
         .professional > div.professional-title {
+            position: relative;
             width: calc(100% + 1rem);
             margin-left: -.5rem;
             padding: 5px 15px 7px;
             background: linear-gradient(40deg, #08714f 0%, #08714f 42%, #40ba81 70%, #fff 87.25%);
+        }
+
+        .mobile-resolution {
+            appearance: none;
+            display: block;
+            position: absolute;
+            z-index: 3;
+            left: 1%;
+            top: -8px;
+            width: 98%;
+            height: 16px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            transition: opacity 350ms ease-in-out;
+        }
+
+        .mobile-resolution.resolution-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .mobile-resolution::-webkit-slider-runnable-track { background: transparent; height: 2px; }
+        .mobile-resolution::-moz-range-track { background: transparent; height: 2px; }
+        .mobile-resolution::-moz-range-progress { background: transparent; }
+        .mobile-resolution::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            margin-top: -5px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: #485e88;
+        }
+        .mobile-resolution::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: #485e88;
         }
 
         .professional > div.techs {
@@ -414,6 +464,13 @@
 
         .professional code .indentation {
             padding-left: 2ch;
+        }
+
+        .experience-definition {
+            display: flex;
+            flex-direction: column;
+            justify-content: normal;
+            gap: .125rem;
         }
 
         .summary {
